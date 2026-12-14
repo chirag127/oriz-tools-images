@@ -1,0 +1,40 @@
+---
+import '~/styles/global.css';
+import Base from '@chirag127/oriz-shell/BaseLayout.astro';
+import Footer from '@chirag127/oriz-shell/Footer.astro';
+import Header from '@chirag127/oriz-shell/Header.astro';
+import { IMAGE_TOOLS, toolHref } from '~/lib/tools';
+
+const nav = [
+  { label: 'All tools', href: '/tools/' },
+  { label: 'Image tools', href: '/tools/images/' },
+];
+const items = IMAGE_TOOLS.map((t) => ({ label: t.name, href: toolHref(t.slug) }));
+---
+
+<Base
+  title="Free image tools online | ORIZ"
+  description="Compress, resize, crop, convert, remove background, OCR, QR codes, favicons and more. Every image tool runs in your browser. Free and private."
+  siteName="ORIZ Tools"
+  siteUrl="https://oriz.in"
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Tools', href: '/tools/' }, { label: 'Images', href: '/tools/images/' }]}
+>
+  <Header slot="header" name="ORIZ Tools" homeHref="/tools/" section="Images" nav={nav} tools={items} />
+  <div class="space-y-2">
+    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Image tools</h1>
+    <p class="text-lg text-muted-foreground">Free tools that run in your browser. Your images are never uploaded.</p>
+  </div>
+  <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      IMAGE_TOOLS.map((t) => (
+        <li>
+          <a href={toolHref(t.slug)} class="flex h-full flex-col gap-1 rounded-lg border p-4 transition-colors hover:bg-muted">
+            <span class="font-semibold">{t.name}</span>
+            <span class="text-sm text-muted-foreground">{t.tagline}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <Footer slot="footer" name="ORIZ Tools" blurb="Free tools that run in your browser." sectionTitle="Image tools" links={items.slice(0, 7)} toolsTitle="More image tools" tools={items.slice(7)} credit="Tools run on your device." />
+</Base>

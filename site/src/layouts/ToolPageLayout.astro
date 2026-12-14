@@ -1,0 +1,67 @@
+---
+import '~/styles/global.css';
+import Base from '@chirag127/oriz-shell/BaseLayout.astro';
+import Footer from '@chirag127/oriz-shell/Footer.astro';
+import Header from '@chirag127/oriz-shell/Header.astro';
+import Sidebar from '@chirag127/oriz-shell/Sidebar.astro';
+import ToolPage from '@chirag127/oriz-shell/ToolPage.astro';
+import { getTool, IMAGE_TOOLS, relatedFor, toolHref } from '~/lib/tools';
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const tool = getTool(slug);
+const nav = [
+  { label: 'All tools', href: '/tools/' },
+  { label: 'Image tools', href: '/tools/images/' },
+];
+const sidebar = IMAGE_TOOLS.map((t) => ({ label: t.name, href: toolHref(t.slug) }));
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Tools', href: '/tools/' },
+  { label: 'Images', href: '/tools/images/' },
+  { label: tool.name, href: toolHref(slug) },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: tool.name,
+    description: tool.description,
+    url: `https://oriz.in${toolHref(slug)}`,
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  },
+];
+const privacyNote = tool.needsNetwork
+  ? 'Your image stays on your device. Only open source model or language files are downloaded once and cached.'
+  : 'Your files stay on your device. Nothing is uploaded.';
+---
+
+<Base title={tool.title} description={tool.description} siteName="ORIZ Tools" siteUrl="https://oriz.in" jsonLd={jsonLd} breadcrumbs={breadcrumbs}>
+  <Header slot="header" name="ORIZ Tools" homeHref="/tools/" section="Images" nav={nav} tools={sidebar} navLabel="Tools" allLabel="Tools home" />
+  <Sidebar slot="sidebar" items={sidebar} label="Image tools" />
+  <ToolPage
+    name={tool.name}
+    tagline={tool.tagline}
+    steps={tool.steps}
+    faqs={tool.faqs}
+    related={relatedFor(tool)}
+    privacyNote={privacyNote}
+  >
+    <slot />
+  </ToolPage>
+  <Footer
+    slot="footer"
+    name="ORIZ Tools"
+    blurb="Free tools that run in your browser."
+    sectionTitle="Image tools"
+    links={sidebar.slice(0, 7)}
+    toolsTitle="More image tools"
+    tools={sidebar.slice(7)}
+    credit="Tools run on your device."
+  />
+</Base>
