@@ -33,7 +33,6 @@ export function Dropzone({ accept = 'image/*,.heic,.heif', multiple = false, onF
     <div
       role="button"
       tabIndex={0}
-      aria-label="Add image. Drop a file here, press Enter to choose, or paste."
       onClick={() => ref.current?.click()}
       onKeyDown={e => {
         if (e.key === 'Enter' || e.key === ' ') {
