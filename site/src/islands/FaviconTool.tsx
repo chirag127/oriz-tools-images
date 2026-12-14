@@ -66,7 +66,7 @@ export default function FaviconTool() {
         <Button onClick={download} disabled={pngs.length === 0 || busy}>
           Download favicon pack (ZIP)
         </Button>
-        <pre className="overflow-x-auto rounded-md border bg-muted p-3 text-xs">{faviconHtml()}</pre>
+        <pre role="region" aria-label="Favicon HTML" tabIndex={0} className="overflow-x-auto rounded-md border bg-muted p-3 text-xs">{faviconHtml()}</pre>
       </div>
       <div className="grid content-start gap-3" aria-live="polite">
         <ErrorNote message={error ?? loadError} />

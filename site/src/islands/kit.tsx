@@ -29,6 +29,7 @@ export function Dropzone({ accept = 'image/*,.heic,.heif', multiple = false, onF
     return () => window.removeEventListener('paste', onPaste);
   }, [emit]);
   return (
+    <>
     <div
       role="button"
       tabIndex={0}
@@ -58,20 +59,21 @@ export function Dropzone({ accept = 'image/*,.heic,.heif', multiple = false, onF
       <UploadIcon className="size-8 text-muted-foreground" aria-hidden="true" />
       <p className="font-medium">Drop {multiple ? 'images' : 'an image'} here, click to choose, or paste</p>
       <p className="text-sm text-muted-foreground">{hint ?? 'Files stay on your device.'}</p>
-      <input
-        ref={ref}
-        type="file"
-        accept={accept}
-        multiple={multiple}
-        className="sr-only"
-        tabIndex={-1}
-        aria-hidden="true"
-        onChange={e => {
-          emit(e.target.files);
-          e.target.value = '';
-        }}
-      />
     </div>
+    <input
+      ref={ref}
+      type="file"
+      accept={accept}
+      multiple={multiple}
+      className="sr-only"
+      tabIndex={-1}
+      aria-hidden="true"
+      onChange={e => {
+        emit(e.target.files);
+        e.target.value = '';
+      }}
+    />
+    </>
   );
 }
 
