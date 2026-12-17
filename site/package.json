@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "ORIZ image tools: compress, resize, crop, convert, passport photo, remove background, EXIF, OCR, rotate, add text, QR and favicon. All in the browser.",
-  "license": "MIT",
+  "license": "AGPL-3.0-or-later",
   "type": "module",
   "engines": {
     "node": ">=24"
