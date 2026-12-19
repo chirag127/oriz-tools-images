@@ -449,6 +449,38 @@ export const IMAGE_TOOLS: readonly ImageTool[] = [
     related: ['favicon', 'compress', 'crop', 'ocr'],
   },
   {
+    slug: 'qr-scan',
+    name: 'QR code scanner',
+    tagline: 'Read a QR code from a photo, a screenshot or your camera.',
+    title: 'QR code scanner online, free | ORIZ',
+    description:
+      'Scan a QR code from an image or your camera. See links, Wi-Fi details, UPI and contacts. Decoding runs in your browser.',
+    steps: [
+      { title: 'Add an image', text: 'Drop a photo or screenshot that has a QR code, or press Scan with camera.' },
+      { title: 'Let it decode', text: 'The code is read in your browser. Hold the camera steady and close to the code.' },
+      { title: 'Use the result', text: 'Copy the text, open a web link, or read the Wi-Fi network and password.' },
+    ],
+    faqs: [
+      {
+        question: 'Is my image or camera feed uploaded?',
+        answer: 'No. Decoding happens in your browser. The image and camera feed never leave your device.',
+      },
+      {
+        question: 'Why is no QR code found?',
+        answer: 'Use a sharper, closer image with good light. Make sure the whole code and its quiet border are visible.',
+      },
+      {
+        question: 'Is it safe to open the link?',
+        answer: 'The Open link button only appears for http and https links. Check the address before you open it.',
+      },
+      {
+        question: 'Can it read Wi-Fi QR codes?',
+        answer: 'Yes. It shows the network name, password and security type from a Wi-Fi QR code.',
+      },
+    ],
+    related: ['qr', 'ocr', 'crop', 'rotate'],
+  },
+  {
     slug: 'favicon',
     name: 'Favicon maker',
     tagline: 'Turn one image into favicon.ico and all the PNG sizes a website needs.',

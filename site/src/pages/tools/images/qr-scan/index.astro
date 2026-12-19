@@ -1,0 +1,8 @@
+---
+import ToolPageLayout from '~/layouts/ToolPageLayout.astro';
+import { Scanner } from '~/islands/QrTool.tsx';
+---
+
+<ToolPageLayout slug="qr-scan">
+  <Scanner client:load />
+</ToolPageLayout>

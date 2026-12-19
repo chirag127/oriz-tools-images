@@ -338,9 +338,10 @@ describe('tool registry', () => {
       'rotate',
       'add-text',
       'qr',
+      'qr-scan',
       'favicon',
     ]);
-    expect(new Set(slugs).size).toBe(13);
+    expect(new Set(slugs).size).toBe(14);
   });
   it('every tool has steps, 4 faqs and valid related links', () => {
     for (const t of IMAGE_TOOLS) {
@@ -356,5 +357,7 @@ describe('tool registry', () => {
     expect(toolHref('qr')).toBe('/tools/images/qr/');
     expect(getTool('crop').name).toBe('Crop image');
     expect(() => getTool('nope')).toThrow();
+    expect(toolHref('qr-scan')).toBe('/tools/images/qr-scan/');
+    expect(getTool('qr-scan').related).toContain('qr');
   });
 });

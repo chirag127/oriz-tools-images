@@ -241,7 +241,7 @@ function Maker() {
   );
 }
 
-function Scanner() {
+export function Scanner() {
   const [result, setResult] = useState<ScanResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [camera, setCamera] = useState(false);
