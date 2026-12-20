@@ -1,22 +1,16 @@
 ---
 import '~/styles/global.css';
-import Base from '@chirag127/oriz-shell/BaseLayout.astro';
-import Footer from '@chirag127/oriz-shell/Footer.astro';
-import Header from '@chirag127/oriz-shell/Header.astro';
-import Sidebar from '@chirag127/oriz-shell/Sidebar.astro';
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro';
+import PageFrame from '@chirag127/oriz-shell/PageFrame.astro';
 import ToolPage from '@chirag127/oriz-shell/ToolPage.astro';
-import { getTool, IMAGE_TOOLS, relatedFor, toolHref } from '~/lib/tools';
+import { footer, header, sidebar, toolCard } from '~/lib/shell';
+import { getTool, toolHref } from '~/lib/tools';
 
 interface Props {
   slug: string;
 }
 const { slug } = Astro.props;
 const tool = getTool(slug);
-const nav = [
-  { label: 'All tools', href: '/tools/' },
-  { label: 'Image tools', href: '/tools/images/' },
-];
-const sidebar = IMAGE_TOOLS.map((t) => ({ label: t.name, href: toolHref(t.slug) }));
 const breadcrumbs = [
   { label: 'Home', href: '/' },
   { label: 'Tools', href: '/tools/' },
@@ -39,29 +33,30 @@ const jsonLd = [
 const privacyNote = tool.needsNetwork
   ? 'Your image stays on your device. Only open source model or language files are downloaded once and cached.'
   : 'Your files stay on your device. Nothing is uploaded.';
+// Related tools use the kit link cards (ToolPage's own related list is not a kit card grid).
+const related = tool.related.map((s) => toolCard(getTool(s)));
 ---
 
-<Base title={tool.title} description={tool.description} siteName="ORIZ Tools" siteUrl="https://oriz.in" jsonLd={jsonLd} breadcrumbs={breadcrumbs}>
-  <Header slot="header" name="ORIZ Tools" homeHref="/tools/" section="Images" nav={nav} tools={sidebar} navLabel="Tools" allLabel="Tools home" />
-  <Sidebar slot="sidebar" items={sidebar} label="Image tools" />
-  <ToolPage
-    name={tool.name}
-    tagline={tool.tagline}
-    steps={tool.steps}
-    faqs={tool.faqs}
-    related={relatedFor(tool)}
-    privacyNote={privacyNote}
-  >
+<PageFrame
+  title={tool.title}
+  description={tool.description}
+  siteName="Oriz Tools"
+  siteUrl="https://oriz.in"
+  jsonLd={jsonLd}
+  breadcrumbs={breadcrumbs}
+  header={header}
+  sidebar={sidebar}
+  footer={footer}
+>
+  <ToolPage name={tool.name} tagline={tool.tagline} steps={tool.steps} faqs={tool.faqs} privacyNote={privacyNote}>
     <slot />
   </ToolPage>
-  <Footer
-    slot="footer"
-    name="ORIZ Tools"
-    blurb="Free tools that run in your browser."
-    sectionTitle="Image tools"
-    links={sidebar.slice(0, 7)}
-    toolsTitle="More image tools"
-    tools={sidebar.slice(7)}
-    credit="Tools run on your device."
-  />
-</Base>
+  {
+    related.length > 0 && (
+      <section aria-labelledby="related" class="mt-12 space-y-4">
+        <h2 id="related" class="text-2xl font-semibold">Related tools</h2>
+        <CardGrid items={related} cols={2} label="Related tools" />
+      </section>
+    )
+  }
+</PageFrame>
