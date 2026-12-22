@@ -1,10 +1,27 @@
 # oriz-tools-images agent instructions
 
-Repo `chirag127/oriz-tools-images`: the images sub of ORIZ tools at `/tools/images/`. Parent: `oriz-tools`.
+## Commands
 
-- Layout: `site/` (Astro 7 static, React islands, Tailwind v4, shadcn/ui via `@chirag127/oriz-shell`) and `subs/` (empty).
-- Static only. No server, no Next.js. Every tool runs in the browser. Free only.
-- Logic goes in `site/src/lib/` as pure functions with a Vitest test in `site/tests/`. Browser code stays in `canvas.ts` and `islands/`.
-- Each tool has a page at `site/src/pages/tools/images/<slug>/index.astro` using `ToolPageLayout` and an entry in `site/src/lib/tools.ts`.
-- Run `pnpm test` and `pnpm build` inside `site/` before committing.
-- Internal links end with `/`. Never commit secrets.
+Run in `site`; commands come from `site/package.json`.
+
+- Install: `pnpm install`.
+- dev: `pnpm run dev`.
+- build: `pnpm run build`.
+- typecheck: `pnpm run typecheck`.
+- test: `pnpm run test`.
+- preview: `pnpm run preview`.
+
+## Ownership
+
+- This scope is `subs/oriz-tools/subs/oriz-tools-images` inside the ORIZ family.
+- Repository knowledge: [okf/index.md](./okf/index.md).
+- Family instructions: [oriz-site AGENTS.md](../../../../AGENTS.md).
+- Workspace standards: [C:/ws/AGENTS.md](../../../../../../../../AGENTS.md).
+- Parent bundle: [okf/index.md](../../okf/index.md).
+- Put implementation details and review lessons in the owning repository bundle. Work in the child first, then update parent Git pointers bottom-up.
+
+## Rules
+
+- Keep pure logic in site/src/lib and UI thin. Do not upload files when the page promises on-device processing.
+- Use the existing tool registry and generation scripts; do not hand-maintain duplicate page metadata.
+- Keep credentials out of tracked files. Preserve existing child work. Do not create CLAUDE.md or log.md.
