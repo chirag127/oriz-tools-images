@@ -227,6 +227,30 @@ describe('exif', () => {
     expect(text.includes('ICC_PROFILE')).toBe(true);
     expect(text.includes('hello')).toBe(false);
   });
+  it('removes metadata between scans without changing entropy bytes', () => {
+    const input = new Uint8Array([
+      0xff, 0xd8,
+      0xff, 0xda, 0, 4, 0, 0,
+      7, 0xff, 0, 8, 0xff, 0xd0, 9,
+      0xff, 0xfe, 0, 8, ...new TextEncoder().encode('secret'),
+      0xff, 0xda, 0, 4, 0, 0, 10, 11,
+      0xff, 0xd9,
+    ]);
+    const output = stripJpegMetadata(input);
+    expect(new TextDecoder().decode(output)).not.toContain('secret');
+    expect(Array.from(output)).toEqual([
+      0xff, 0xd8, 0xff, 0xda, 0, 4, 0, 0,
+      7, 0xff, 0, 8, 0xff, 0xd0, 9,
+      0xff, 0xda, 0, 4, 0, 0, 10, 11, 0xff, 0xd9,
+    ]);
+  });
+  it.each([
+    [0xff, 0xd8, 0xff, 0xe1, 0, 1],
+    [0xff, 0xd8, 0xff, 0xe1, 0, 10, 1],
+    [0xff, 0xd8, 0xff, 0xda, 0, 4, 0, 0, 7],
+  ])('rejects malformed JPEG structure instead of returning a clean download (%j)', (...bytes) => {
+    expect(() => stripJpegMetadata(new Uint8Array(bytes))).toThrow(/JPEG/);
+  });
   it('can drop the ICC profile too', () => {
     const text = new TextDecoder('latin1').decode(stripJpegMetadata(jpegWithExif(), false));
     expect(text.includes('ICC_PROFILE')).toBe(false);

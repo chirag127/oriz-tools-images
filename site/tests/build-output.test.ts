@@ -28,9 +28,9 @@ describe('built pages use the kit shell', () => {
     expect(sidebar).toContain('data-oriz-sidebar-heading');
     for (const t of IMAGE_TOOLS) expect(sidebar).toContain(`href="/tools/images/${t.slug}/"`);
     const footer = footerOf(html);
-    expect(footer).toContain('AGPL-3.0-or-later');
+    expect(footer).toContain('MIT');
     expect(footer).toContain('href="/legal/cookies/">Cookies<');
-    expect(html).not.toMatch(/\bMIT\b/);
+    expect(html).not.toMatch(/\bAGPL\b/);
     expect(html).not.toContain('Cookie policy');
   });
 

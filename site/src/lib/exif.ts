@@ -25,27 +25,43 @@ export function isJpegBytes(d: Uint8Array): boolean {
 function* segments(d: Uint8Array): Generator<Segment> {
   let i = 2;
   while (i + 1 < d.length) {
-    if (d[i] !== 0xff) return;
-    const marker = d[i + 1] as number;
-    if (marker === 0xff) {
-      i += 1;
-      continue;
-    }
-    if (marker === 0xd9 || marker === 0xda) {
-      yield { marker, start: i, end: d.length };
+    if (d[i] !== 0xff) throw new Error('Invalid JPEG marker.');
+    const start = i;
+    while (d[i + 1] === 0xff) i += 1;
+    const marker = d[i + 1];
+    if (marker === undefined || marker === 0 || marker === 0xd8) throw new Error('Invalid JPEG marker.');
+    if (marker === 0xd9) {
+      yield { marker, start, end: i + 2 };
       return;
     }
-    if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd8)) {
-      yield { marker, start: i, end: i + 2 };
+    if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+      yield { marker, start, end: i + 2 };
       i += 2;
       continue;
     }
-    if (i + 3 >= d.length) return;
+    if (i + 3 >= d.length) throw new Error('Truncated JPEG segment.');
     const len = ((d[i + 2] as number) << 8) | (d[i + 3] as number);
-    const end = Math.min(i + 2 + len, d.length);
-    yield { marker, start: i, end };
+    let end = i + 2 + len;
+    if (len < 2 || end > d.length) throw new Error('Invalid JPEG segment length.');
+    if (marker === 0xda) {
+      // Entropy data can contain escaped FF bytes and restart markers. Other
+      // markers end this scan; keep walking so later metadata is removed too.
+      while (end < d.length) {
+        if (d[end] !== 0xff) { end += 1; continue; }
+        let next = end + 1;
+        while (d[next] === 0xff) next += 1;
+        const code = d[next];
+        if (code === 0 || (code !== undefined && code >= 0xd0 && code <= 0xd7)) {
+          end = next + 1;
+          continue;
+        }
+        break;
+      }
+    }
+    yield { marker, start, end };
     i = end;
   }
+  throw new Error('JPEG end marker is missing.');
 }
 
 function ascii(d: Uint8Array, start: number, length: number): string {
