@@ -1,5 +1,5 @@
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
-import { Button, cn } from '@chirag127/oriz-shell';
+import { Button, cn } from '@chirag127/oriz-ui';
 import { UploadIcon } from 'lucide-react';
 
 export interface DropzoneProps {

@@ -66,8 +66,8 @@ export default function ResizeTool() {
   };
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
-      <div className="grid content-start gap-4">
+    <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="grid min-w-0 grid-cols-1 content-start gap-4">
         <Dropzone onFiles={f => setFile(f[0] ?? null)} />
         {img && (
           <p className="text-sm text-muted-foreground">
@@ -130,7 +130,7 @@ export default function ResizeTool() {
           Resize image
         </Button>
       </div>
-      <div className="grid content-start gap-3" aria-live="polite">
+      <div className="grid min-w-0 grid-cols-1 content-start gap-3" aria-live="polite">
         <ErrorNote message={error ?? loadError} />
         {busy && <Busy label="Resizing" />}
         <ResultList items={results} zipName="resized.zip" />

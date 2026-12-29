@@ -52,12 +52,6 @@ describe('built pages use the kit shell', () => {
     expect(related).toContain('class="group/card ');
   });
 
-  it('site CSS imports the kit shell.css and has no hand-written kit @source', () => {
-    const css = readFileSync(join(import.meta.dirname, '..', 'src', 'styles', 'global.css'), 'utf8');
-    expect(css).toContain("@import '@chirag127/oriz-shell/shell.css';");
-    expect(css).not.toMatch(/@source[^;]*oriz-shell/);
-  });
-
   it('the built CSS has the kit header nav classes', () => {
     const dir = join(out, '_astro');
     const css = readdirSync(dir)

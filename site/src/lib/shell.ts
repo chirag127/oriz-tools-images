@@ -1,5 +1,6 @@
 /** Kit shell settings shared by every page: header, sidebar groups, footer and card icons. */
-import type { FooterProps, HeaderProps, LinkCardItem, NavItem, SidebarProps } from '@chirag127/oriz-shell';
+import type { FooterProps, HeaderProps, LinkCardItem, NavItem, SidebarProps } from '@chirag127/oriz-astro';
+import { orizFooter } from '@chirag127/oriz-brand';
 import {
   AppWindowIcon,
   ContactIcon,
@@ -43,13 +44,13 @@ const navSlugs = ['compress', 'resize', 'convert'];
 export const header: HeaderProps = {
   name: SITE_NAME,
   homeHref: HOME_HREF,
-  section: 'Images',
   nav: [{ label: 'Image tools', href: HOME_HREF }, ...navSlugs.map(link)],
   tools: [...allTools.filter((t) => !navSlugs.some((s) => t.href === toolHref(s))), { label: 'All Oriz tools', href: '/tools/' }],
   allLabel: 'Image tools home',
 };
 
 export const footer: FooterProps = {
+  ...orizFooter,
   name: SITE_NAME,
   blurb: 'Free image tools that run in your browser. Your images are never uploaded.',
   sectionTitle: 'Image tools',

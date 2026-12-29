@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { DownloadIcon } from 'lucide-react';
-import { NativeSelect, NativeSelectOption } from '@chirag127/oriz-shell';
+import { NativeSelect, NativeSelectOption } from '@chirag127/oriz-ui';
 import { buildZip } from '~/lib/archive';
 import { blobToBytes, bytesToBlob, downloadBlob, type LoadedImage, loadImage } from '~/lib/canvas';
 import { formatBytes, percentSaved } from '~/lib/format';
@@ -170,8 +170,8 @@ export function ResultList({ items, zipName }: { items: ResultItem[]; zipName: s
     }
   };
   return (
-    <div className="grid gap-3">
-      <ul className="grid gap-2">
+    <div className="grid min-w-0 grid-cols-1 gap-3">
+      <ul className="grid min-w-0 grid-cols-1 gap-2">
         {items.map(i => (
           <li key={i.id} className="flex items-center gap-3 rounded-lg border p-2">
             <Thumb blob={i.blob} />
